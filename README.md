@@ -14,7 +14,7 @@ Backend resources for https://tokyomap.live
 ./generate-rp-certificate.sh
 
 # hand the CSR `tokyomap.csr` to tallyme-dev and get it signed back (cf. tallyme-dev README)
-# the signed certificate `tokyomap.crt` + key must live under app/certs/
+# the signed certificate `tokyomap.crt` + key must live in app/certs/
 ```
 
 dev.env must have
@@ -22,6 +22,22 @@ dev.env must have
 RP_CLIENT_CERT_PATH=./certs/tokyomap.crt
 RP_CLIENT_KEY_PATH=./certs/tokyomap.key
 ```
+
+### Register tokyomap to Idp
+
+1. Register as below in tallyme admin console (Clients > Register):
+```
+Client URI: http://localhost:3000
+Redirect URIs: http://localhost:3000/api/auth/callback
+Scope: openid profile email
+Grant Types: authorization_code refresh_token
+Response Types: code
+Token Endpoint Auth Method: private_key_jwt
+```
+
+2. Put the generate `private_key.pem` in app/secrets/
+
+3. Update `app/dev.env` (copied from `app/dev.env.example`) with the generated Client ID, Client Secret, etc.
 
 ### Run
 ```zsh
