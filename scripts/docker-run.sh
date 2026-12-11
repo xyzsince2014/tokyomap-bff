@@ -1,6 +1,10 @@
-#!/bin/bash
+#!/bin/zsh
 
 # doker run for dev
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
 
 # postgres
 docker run -d --rm \
