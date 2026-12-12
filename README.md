@@ -48,5 +48,5 @@ pnpm start
 ## Related repositories
 
 - [tallyme-idp](https://github.com/xyzsince2014/tallyme-idp)
-- [tallyme-resource](https://github.com/xyzsince2014/tallyme-resource)
+- [tallyme-rs](https://github.com/xyzsince2014/tallyme-rs)
 - [tallyme-dev](https://github.com/xyzsince2014/tallyme-dev)
