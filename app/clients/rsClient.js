@@ -108,7 +108,7 @@ const fetchProfiles = async (subs) => {
 
     const responseBody = await response.json();
 
-    return responseBody;
+    return responseBody.profiles ?? {};
 
   } catch (e) {
     console.error('RS fetchProfiles failed:', e.responseData || e.message);
