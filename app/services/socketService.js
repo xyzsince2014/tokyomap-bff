@@ -54,22 +54,17 @@ const enrichTweets = async (tweets) => {
     return tweets;
   }
 
-  const profiles = await rsClient.fetchProfiles(uniqueSubs);
-  if (!profiles || Object.keys(profiles).length === 0) {
-    console.log('No profiles found, returning raw tweets.');
-    return tweets;
-  }
+  // subs without a t_profile row are omitted by the RS, so this map may be partial or empty
+  const profiles = (await rsClient.fetchProfiles(uniqueSubs)) ?? {};
 
-  const enrichedTweets = tweets.map(t => {
+  return tweets.map(t => {
     const profile = profiles[t.userId];
     return {
       ...t,
-      // a tweet's author may have no profile in the RS — guard against profile being undefined
+      // a tweet's author may have no profile in the RS — fall back to 'Unknown'
       userName: profile?.name ?? 'Unknown',
     };
   });
-
-  return enrichedTweets;
 };
 
 module.exports = {
