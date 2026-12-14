@@ -1,6 +1,8 @@
-#!/bin/bash
+#!/bin/zsh
 
 set -euo pipefail
+
+cd "$(dirname "$0")/.."
 
 # client = CN and output filename
 CLIENT="tokyomap"
